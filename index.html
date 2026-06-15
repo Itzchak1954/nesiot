@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>השוואת ביטוח נסיעות לחול - קבלו הצעה תוך דקה</title>
+<style>
+  :root{
+    --primary:#0066cc;
+    --primary-dark:#004999;
+    --accent:#ff7a00;
+    --bg:#f4f8fc;
+    --text:#1a1a2e;
+    --muted:#6b7280;
+    --white:#ffffff;
+    --shadow:0 8px 24px rgba(0,0,0,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+  /* Header */
+  header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:60px 0 80px;text-align:center;}
+  header h1{font-size:2.4rem;margin-bottom:16px;}
+  header p{font-size:1.2rem;opacity:.92;max-width:650px;margin:0 auto 28px;}
+  .cta-btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:1.1rem;padding:16px 38px;border-radius:50px;text-decoration:none;box-shadow:var(--shadow);transition:.2s;border:none;cursor:pointer;}
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.18);}
+
+  /* Calculator */
+  .calc-wrap{margin-top:-50px;}
+  .calc{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;align-items:end;}
+  .field{display:flex;flex-direction:column;gap:6px;text-align:right;}
+  .field label{font-weight:600;font-size:.95rem;color:var(--muted);}
+  .field input,.field select{padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--primary);}
+  .calc-btn{background:var(--primary);color:#fff;font-weight:700;border:none;border-radius:8px;padding:14px;font-size:1rem;cursor:pointer;transition:.2s;}
+  .calc-btn:hover{background:var(--primary-dark);}
+
+  /* Results */
+  .results{margin-top:28px;display:none;}
+  .results.show{display:block;animation:fade .4s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  .plan-card{background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:20px 24px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;transition:.2s;}
+  .plan-card.best{border-color:var(--accent);box-shadow:0 4px 16px rgba(255,122,0,.15);}
+  .plan-name{font-weight:700;font-size:1.1rem;}
+  .plan-tag{display:inline-block;background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-right:8px;}
+  .plan-coverage{color:var(--muted);font-size:.9rem;}
+  .plan-price{font-size:1.5rem;font-weight:800;color:var(--primary);}
+
+  /* Sections */
+  section{padding:60px 0;}
+  .section-title{text-align:center;font-size:2rem;margin-bottom:12px;}
+  .section-sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 40px;}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;}
+  .feature-card{background:#fff;border-radius:12px;padding:28px;text-align:center;box-shadow:var(--shadow);}
+  .feature-card .icon{font-size:2.4rem;margin-bottom:14px;}
+  .feature-card h3{margin-bottom:8px;font-size:1.15rem;}
+  .feature-card p{color:var(--muted);font-size:.95rem;}
+
+  .compare-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+  .compare-table th,.compare-table td{padding:16px;text-align:center;border-bottom:1px solid #eee;}
+  .compare-table th{background:var(--primary);color:#fff;}
+  .compare-table tr:last-child td{border-bottom:none;}
+  .compare-table td:first-child,.compare-table th:first-child{text-align:right;font-weight:600;}
+
+  /* Lead form */
+  .form-section{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;}
+  .form-section .section-title,.form-section .section-sub{color:#fff;}
+  .lead-form{background:#fff;color:var(--text);border-radius:16px;box-shadow:var(--shadow);padding:32px;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px;}
+  .lead-form .field label{color:var(--text);}
+  .lead-form .cta-btn{width:100%;text-align:center;}
+  .privacy-note{font-size:.8rem;color:var(--muted);text-align:center;}
+
+  /* Testimonials */
+  .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+  .testimonial{background:#fff;border-radius:12px;padding:24px;box-shadow:var(--shadow);}
+  .testimonial p{font-style:italic;color:var(--muted);margin-bottom:12px;}
+  .testimonial .author{font-weight:700;}
+  .stars{color:var(--accent);margin-bottom:8px;}
+
+  footer{background:var(--text);color:#cbd5e1;text-align:center;padding:30px 0;font-size:.9rem;}
+  footer a{color:#fff;}
+
+  .success-msg{display:none;background:#e6f7ed;border:2px solid #34c759;color:#1a7c3e;padding:16px;border-radius:8px;text-align:center;font-weight:600;}
+  .success-msg.show{display:block;}
+
+  @media(max-width:600px){
+    header h1{font-size:1.8rem;}
+    .calc{padding:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>ביטוח נסיעות לחול - השוואה חכמה, מחיר הוגן</h1>
+    <p>מחשבון אינטראקטיבי שמשווה עבורכם בין מסלולי הביטוח הפופולריים - תוך שניות, בלי טפסים מתישים.</p>
+    <a href="#calculator" class="cta-btn">חשבו את המחיר שלי עכשיו</a>
+  </div>
+</header>
+
+<div class="container calc-wrap" id="calculator">
+  <div class="calc">
+    <div class="field">
+      <label for="destination">יעד הנסיעה</label>
+      <select id="destination">
+        <option value="europe">אירופה</option>
+        <option value="usa">ארה"ב / קנדה</option>
+        <option value="far">אסיה / מזרח רחוק</option>
+        <option value="world">שאר העולם</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="days">מספר ימים</label>
+      <input type="number" id="days" min="1" max="365" value="14">
+    </div>
+    <div class="field">
+      <label for="age">גיל הנוסע המבוגר</label>
+      <input type="number" id="age" min="0" max="120" value="35">
+    </div>
+    <div class="field">
+      <label for="travelers">מספר נוסעים</label>
+      <input type="number" id="travelers" min="1" max="10" value="1">
+    </div>
+    <div class="field">
+      <label for="extras">כיסויים נוספים</label>
+      <select id="extras">
+        <option value="none">בסיסי</option>
+        <option value="sport">ספורט אתגרי</option>
+        <option value="medical">החמרת מחלות קיימות</option>
+        <option value="cancel">ביטול נסיעה</option>
+      </select>
+    </div>
+    <button class="calc-btn" onclick="calculate()">חשב והשווה הצעות</button>
+  </div>
+
+  <div class="results" id="results"></div>
+</div>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">למה לבחור בנו?</h2>
+    <p class="section-sub">אנחנו לא חברת ביטוח - אנחנו עוזרים לכם למצוא את הפוליסה המתאימה ביותר במחיר הטוב ביותר.</p>
+    <div class="features">
+      <div class="feature-card">
+        <div class="icon">⚡</div>
+        <h3>השוואה מיידית</h3>
+        <p>הזינו פרטים בסיסיים וקבלו השוואת מחירים בזמן אמת בין מספר חברות.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">💰</div>
+        <h3>המחיר הטוב בשוק</h3>
+        <p>גישה למחירים מוזלים שלא תמצאו ישירות באתרי חברות הביטוח.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🛡️</div>
+        <h3>כיסוי מלא</h3>
+        <p>כיסוי רפואי, ביטול נסיעה, אובדן מטען וכיסויים מיוחדים לפי הצורך שלכם.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🤝</div>
+        <h3>ייעוץ אישי</h3>
+        <p>נציג שלנו יחזור אליכם עם הצעה מותאמת אישית - בלי עלות ובלי התחייבות.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;">
+  <div class="container">
+    <h2 class="section-title">השוואת מסלולים נפוצים</h2>
+    <p class="section-sub">דוגמה למסלולים שמוצעים על ידי השותפים שלנו (המחיר הסופי מחושב במחשבון לפי הפרטים שלכם)</p>
+    <table class="compare-table">
+      <tr><th>מסלול</th><th>כיסוי רפואי</th><th>ביטול נסיעה</th><th>ספורט אתגרי</th><th>מחיר התחלתי</th></tr>
+      <tr><td>בייסיק</td><td>$50,000</td><td>✗</td><td>✗</td><td>₪19/יום</td></tr>
+      <tr><td>סטנדרט</td><td>$100,000</td><td>✓</td><td>✗</td><td>₪29/יום</td></tr>
+      <tr><td>פרימיום</td><td>$500,000</td><td>✓</td><td>✓</td><td>₪45/יום</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="form-section" id="contact">
+  <div class="container">
+    <h2 class="section-title">מעוניינים בהצעה אישית?</h2>
+    <p class="section-sub">השאירו פרטים ונציג שלנו יחזור אליכם עם ההצעה הטובה ביותר בהתאם לפרופיל שלכם.</p>
+    <form class="lead-form" onsubmit="submitForm(event)">
+      <div class="field">
+        <label for="name">שם מלא</label>
+        <input type="text" id="name" required placeholder="לדוגמה: דנה כהן">
+      </div>
+      <div class="field">
+        <label for="phone">טלפון</label>
+        <input type="tel" id="phone" required placeholder="05X-XXXXXXX">
+      </div>
+      <div class="field">
+        <label for="email">אימייל</label>
+        <input type="email" id="email" required placeholder="name@example.com">
+      </div>
+      <button type="submit" class="cta-btn">שלחו לי הצעה</button>
+      <div class="success-msg" id="successMsg">תודה! קיבלנו את הפרטים שלך ונחזור אליך בהקדם עם הצעה מותאמת אישית.</div>
+      <p class="privacy-note">הפרטים שלך מאובטחים ולא יועברו לצד שלישי ללא הסכמתך.</p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">לקוחות מספרים</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"חסכתי כמעט 200 ש״ח על ביטוח לטיול משפחתי לאיטליה. תהליך מהיר וברור."</p>
+        <div class="author">- מיכל ב.</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"הכלי ההשוואה היה פשוט ומדויק, וקיבלתי מענה אישי תוך כמה שעות."</p>
+        <div class="author">- יוסי ר.</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"ממליץ בחום - שירות אדיב ומחירים תחרותיים באמת."</p>
+        <div class="author">- אורית ס.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>חברתי - השוואת ביטוחי נסיעות | טלפון: 03-1234567 | אימייל: info@example.co.il</p>
+    <p style="margin-top:8px;">© 2026 כל הזכויות שמורות. תוכן עזרה בלבד ואינו מהווה ייעוץ ביטוחי מחייב.</p>
+  </div>
+</footer>
+
+<script>
+function calculate(){
+  const dest = document.getElementById('destination').value;
+  const days = parseInt(document.getElementById('days').value) || 1;
+  const age = parseInt(document.getElementById('age').value) || 30;
+  const travelers = parseInt(document.getElementById('travelers').value) || 1;
+  const extras = document.getElementById('extras').value;
+
+  const destFactor = {europe:1, usa:1.6, far:1.3, world:1.4}[dest];
+  const ageFactor = age > 65 ? 1.8 : age > 50 ? 1.3 : 1;
+  const extrasAdd = {none:0, sport:8, medical:12, cancel:6}[extras];
+
+  const plans = [
+    {name:'בייסיק', base:19, tag:null, coverage:'כיסוי רפואי עד $50,000'},
+    {name:'סטנדרט', base:29, tag:'הכי משתלם', coverage:'כיסוי רפואי עד $100,000 + ביטול נסיעה'},
+    {name:'פרימיום', base:45, tag:'כיסוי מקסימלי', coverage:'כיסוי רפואי עד $500,000 + כל הכיסויים'}
+  ];
+
+  let html = '';
+  plans.forEach(plan => {
+    const pricePerDay = (plan.base * destFactor * ageFactor) + extrasAdd;
+    const total = Math.round(pricePerDay * days * travelers);
+    const isBest = plan.tag === 'הכי משתלם';
+    html += `<div class="plan-card ${isBest ? 'best' : ''}">
+      <div>
+        <span class="plan-name">${plan.name}</span>
+        ${plan.tag ? `<span class="plan-tag">${plan.tag}</span>` : ''}
+        <div class="plan-coverage">${plan.coverage}</div>
+      </div>
+      <div class="plan-price">₪${total.toLocaleString()}</div>
+    </div>`;
+  });
+
+  html += `<div style="text-align:center;margin-top:20px;">
+    <a href="#contact" class="cta-btn">קבלו את ההצעה הסופית</a>
+  </div>`;
+
+  const results = document.getElementById('results');
+  results.innerHTML = html;
+  results.classList.add('show');
+  results.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function submitForm(e){
+  e.preventDefault();
+  document.querySelector('.lead-form').reset();
+  document.getElementById('successMsg').classList.add('show');
+}
+</script>
+
+</body>
+</html>
